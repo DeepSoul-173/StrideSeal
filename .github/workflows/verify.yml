@@ -1,0 +1,21 @@
+name: Verify codecs
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interoperability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the Python and C++ implementations
+        run: python3 verify.py
+      - name: Run the packet-loss demo
+        run: python3 lab.py
+      - name: Reproduce the synthetic measurements
+        run: python3 lab.py bench
